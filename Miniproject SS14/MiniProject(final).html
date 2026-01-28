@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniProject</title>
+
+        <style>
+            body{
+                margin:0;
+                font-family:'Roboto',sans-serif;
+                background:#f8fafc;
+            }
+
+            :root{
+                --primary:#6366f1;
+                --text:#1f2937;
+                --muted:#6b7280;
+                --bg:#f8fafc;
+                --white:#fff;
+            }
+
+            .banner{
+                height:80px;
+                background:var(--white);
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                padding:0 80px;
+                box-shadow:0 2px 10px rgba(0,0,0,.05);
+                position: sticky;
+                top:0;
+                z-index:1000;
+
+            }
+
+            .banner img{height:32px}
+
+            .banner_menu a{
+                text-decoration:none;
+                color:var(--text);
+                margin:0 15px;
+                font-weight:500;
+            }
+
+            .banner_menu a:hover{color:var(--primary)}
+
+            .banner_button{display:flex;gap:10px}
+
+            .banner_button button{
+                height:36px;
+                padding:0 18px;
+                border-radius:8px;
+                font-weight:500;
+                cursor:pointer;
+            }
+
+            .banner_login button{
+                background:#fff;
+                border:1.5px solid var(--primary);
+                color:var(--primary);
+            }
+
+            .banner_creat button{
+                background:var(--primary);
+                border:1.5px solid var(--primary);
+                color:#fff;
+            }
+
+            .hero{
+                min-height:600px;
+                background:var(--primary);
+                display:flex;
+                align-items:center;
+                padding:0 80px;
+                color:#fff;
+            }
+
+            .hero_about{
+                flex:1;
+            }
+
+            .hero_about h1{font-size:52px;margin-bottom:20px}
+            .hero_about p{font-size:18px;max-width:520px;line-height:1.6}
+
+            .hero_about_button{margin-top:30px;display:flex;gap:15px}
+
+            .hero_about_button button{
+                height:42px;
+                padding:0 24px;
+                border-radius:10px;
+                font-weight:500;
+                cursor:pointer;
+            }
+
+            .hero_about_discover button{
+                background:#fff;
+                color:var(--primary);
+                border:none;
+            }
+
+            .hero_about_more button{
+                background:transparent;
+                color:#fff;
+                border:1.5px solid #fff;
+            }
+
+            .hero_about_stat{
+                flex:1;
+                display:flex;
+                flex-direction:column;
+                gap:20px;
+                align-items:center;
+            }
+
+            .stat_big,.stat_small{
+                background:#fff;
+                color:var(--text);
+                border-radius:16px;
+                box-shadow:0 8px 25px rgba(0,0,0,.08);
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+            }
+
+            .stat_big{width:360px;height:220px}
+
+            .stat_row{display:flex;gap:20px}
+
+            .stat_small{width:170px;height:200px}
+
+            .stat_number{color:var(--primary);font-size:28px;font-weight:700}
+            .stat_name{color:var(--muted)}
+
+            .features{
+                padding:80px 60px;
+                background:var(--bg);
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .features h2{text-align:center;font-size:40px;margin-bottom:40px}
+
+            .features_line_box{
+                display:flex;
+                justify-content:center;
+                gap:25px;
+                flex-wrap:wrap;
+            }
+
+            .features_box{
+                width:230px;
+                height:320px;
+                background:#fff;
+                border-radius:18px;
+                box-shadow:0 6px 20px rgba(0,0,0,.06);
+                padding:25px;
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                text-align:center;
+                transition:.3s;
+            }
+
+            .features_box:hover{transform:translateY(-8px)}
+
+            .features_box_title{font-size:18px;font-weight:600;margin:15px 0}
+            .features_box_about{font-size:15px;color:var(--muted)}
+
+            .course{
+                padding:80px 60px;
+                background:#fff;
+                text-align:center;
+            }
+
+            .course h2{font-size:40px}
+            .course_content{color:var(--muted)}
+
+            .course_grid{
+                margin-top:40px;
+                display:flex;
+                justify-content:center;
+                gap:20px;
+                flex-wrap: wrap;
+            }
+
+            .course_box{
+                width:360px;
+                background:#fff;
+                border-radius:16px;
+                overflow:hidden;
+                box-shadow:0 8px 25px rgba(0,0,0,.06);
+                text-align:left;
+            }
+
+            .course_box img{width:100%;height:200px;object-fit:cover}
+
+            .course_body{padding:20px}
+
+            .course_box_class{
+                border:1px solid var(--primary);
+                color:var(--primary);
+                background:#eef2ff;
+                border-radius:6px;
+                padding:6px 12px;
+                font-size:13px;
+            }
+
+            .course_box_title{font-size:20px;font-weight:600;margin:15px 0}
+            .course_box_content{color:var(--muted)}
+
+            .course_box_about{display:flex;gap:15px;font-size:13px;color:var(--muted);margin:15px 0}
+
+            .course_price{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-top:15px;
+            }
+
+            .old{ text-decoration:line-through;color:#9ca3af;font-size:14px }
+            .new{ color:var(--primary);font-size:22px;font-weight:700 }
+
+            .course_btn{
+                background:var(--primary);
+                color:#fff;
+                border:none;
+                border-radius:10px;
+                padding:12px 20px;
+                cursor:pointer;
+            }
+            .footer{
+                background-color: rgba(31, 41, 55, 1);
+                width: 100%;
+                height: 410px;
+                padding: 0 80px;
+                box-sizing: border-box;
+            }
+            .footer_about{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .footer_line{
+                display: flex;
+                flex-direction: column;
+            }
+            .footer_line img{
+                width: 140px;
+                height: 50px;
+            }
+            .footer_content{
+                color: rgba(156, 163, 175, 1);
+                font-size: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px
+            }
+            .footer_contact{
+                display: flex;
+                flex-direction: row;
+                color: rgba(156, 163, 175, 1);
+                gap: 10px;
+            }
+            .footer_title{
+                color: rgba(255, 255, 255, 1);
+                font-size: 18px;
+                font-weight: bold;
+            }
+            .end{
+                border-top: 1px solid rgba(55, 65, 81, 1);
+
+                font-size: 16px;
+                color: rgba(156, 163, 175, 1);
+                text-align: center;
+                
+            }
+        </style>
+    </head>
+    <body>
+
+    <header class="banner">
+        <img src="./logo rikkei.png">
+        <nav class="banner_menu">
+            <a href="#">Trang chủ</a>
+            <a href="#">Khóa học</a>
+            <a href="#">Giới thiệu</a>
+            <a href="#">Liên hệ</a>
+        </nav>
+        <div class="banner_button">
+            <div class="banner_login"><button>Đăng nhập</button></div>
+            <div class="banner_creat"><button>Đăng ký</button></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero_about">
+            <h1>Học Tập Không Giới Hạn</h1>
+            <p>Khám phá hàng nghìn khóa học chất lượng cao từ các chuyên gia hàng đầu. Nâng cao kỹ năng và phát triển sự nghiệp của bạn ngay hôm nay.</p>
+            <div class="hero_about_button">
+                <div class="hero_about_discover"><button>Khám phá bài học</button></div>
+                <div class="hero_about_more"><button>Tìm hiểu thêm</button></div>
+            </div>
+        </div>
+
+        <div class="hero_about_stat">
+            <div class="stat_big">
+                📚
+                <div class="stat_number">1000+</div>
+                <div class="stat_name">Khóa học</div>
+            </div>
+            <div class="stat_row">
+                <div class="stat_small">
+                    <div class="stat_number">50,000+</div>
+                    <div class="stat_name">Học viên</div>
+                </div>
+                <div class="stat_small">
+                    ⭐
+                    <div class="stat_number">4.8/5</div>
+                    <div class="stat_name">Đánh giá</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Tại Sao Chọn Rikkei Education?</h2>
+        <div class="features_line_box">
+            <div class="features_box">
+                🎯
+                <p class="features_box_title">Học Linh Hoạt</p>
+                <p class="features_box_about">Học mọi lúc, mọi nơi với nền tảng trực tuyến tiện lợi</p>
+            </div>
+            <div class="features_box">
+                <p class="features_box_title">Giảng Viên Chuyên Nghiệp</p>
+                <p class="features_box_about">Đội ngũ giảng viên giàu kinh nghiệm và tận tâm</p>
+            </div>
+            <div class="features_box">
+                📜
+                <p class="features_box_title">Chứng Chỉ Uy Tín</p>
+                <p class="features_box_about">Nhận chứng chỉ được công nhận sau khi hoàn thành</p>
+            </div>
+            <div class="features_box">
+                💰
+                <p class="features_box_title">Giá cả hợp lý</p>
+                <p class="features_box_about">Chi phí phải chăng, nhiều ưu đãi hấp dẫn</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="course">
+        <h2>Khóa Học Nổi Bật</h2>
+        <p class="course_content">Khám phá các khóa học được yêu thích nhất</p>
+
+        <div class="course_grid">
+            <div class="course_box">
+                <img src="./Lập trình web.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">Lập trình</span>
+                    <p class="course_box_title">Lập Trình Web Từ Cơ Bản Đến Nâng Cao</p>
+                    <p class="course_box_content">Học HTML, CSS, JavaScript và các framework hiện đại</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 40 giờ</span>
+                        <span>📊 Cơ bản</span>
+                        <span>⭐ 4.9 (2345)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div>
+                            <div class="old">2,999,000đ</div>
+                            <div class="new">1,999,000đ</div>
+                        </div>
+                        <button class="course_btn">Đăng ký ngay</button>
+                    </div>
+                </div>
+            </div>
+            <div class="course_box">
+                <img src="./UIUX.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">Thiết kế</span>
+                    <p class="course_box_title">UI/UX Design Chuyên Nghiệp</p>
+                    <p class="course_box_content">Thiết kế giao diện người dùng đẹp mắt và
+                    trải nghiệm tối ưu</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 35 giờ</span>
+                        <span>📊 Trung cấp</span>
+                        <span>⭐ 4.8 (1,890)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div>
+                            <div class="old">2,499,000đ</div>
+                            <div class="new">1,699,000đ</div>
+                        </div>
+                        <button class="course_btn">Đăng ký ngay</button>
+
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="course_box">
+                <img src="./DI động.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">Mobile</span>
+                    <p class="course_box_title">Phát Triển Ứng Dụng Di Động</p>
+                    <p class="course_box_content">Xây dựng ứng dụng iOS và Android với
+                    React Native</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 45 giờ</span>
+                        <span>📊 Nâng cao</span>
+                        <span>⭐ 4.7 (1,234)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div>
+                            <div class="old">3,499,000đ</div>
+                            <div class="new">2,299,000đ</div>
+                        </div>
+                        <button class="course_btn">Đăng ký ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="course_grid">
+            <div class="course_box">
+                <img src="./Marketing.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">Marketing</span>
+                    <p class="course_box_title">Digital Marketing Toàn Diện</p>
+                    <p class="course_box_content">Chiến lược marketing online hiệu quả cho
+                    doanh nghiệp</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 30 giờ</span>
+                        <span>📊 Cơ bản</span>
+                        <span>⭐ 4.6 (987)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div class="old">1,999,000đ</div>
+                        <div class="new">1,299,000đ</div>
+                    </div>
+                    <button class="course_btn">Đăng ký</button>
+                </div>
+            </div>
+            <div class="course_box">
+                <img src="./Machine.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">AI & Data</span>
+                    <p class="course_box_title">Machine Learning Cơ Bản</p>
+                    <p class="course_box_content">Nhập môn trí tuệ nhân tạo và học máy với
+                    Python</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 50 giờ</span>
+                        <span>📊 Trung cấp</span>
+                        <span>⭐ 4.9 (756)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div class="old">3,999,000đ</div>
+                        <div class="new">2,799,000đ</div>
+                    </div>
+                    <button class="course_btn">Đăng ký ngay</button>
+                </div>
+            </div>
+            <div class="course_box">
+                <img src="./Quản trị.jpg">
+                <div class="course_body">
+                    <span class="course_box_class">Kinh doanh</span>
+                    <p class="course_box_title">Quản Trị Dự Án Chuyên
+                    Nghiệp</p>
+                    <p class="course_box_content">Kỹ năng quản lý dự án hiệu quả với Agile và
+                    Scrum</p>
+                    <div class="course_box_about">
+                        <span>⏱️ 25 giờ</span>
+                        <span>📊 Cơ bản</span>
+                        <span>⭐ 4.7 (654)</span>
+                    </div>
+                    <hr>
+                    <div class="course_price">
+                        <div class="old">1,799,000đ</div>
+                        <div class="new">1,199,000đ</div>
+                    </div>
+                    <button class="course_btn">Đăng ký ngay</button>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <section class="footer">
+        <div class="footer_about">
+            <div class="footer_line">
+                <img src="./logo rikkei.png">
+                <p class="footer_content">Nền tảng học trực tuyến hàng đầu Việt Nam, mang đến<br>
+                kiến thức chất lượng cho mọi người.</p>
+                <div class="footer_contact">
+                    Facebook<br>
+                    Twiiter<br>
+                    Linkedln<br>
+                    Instragram<br>
+                </div>
+            </div>
+            <div class="footer_line">
+                <p class="footer_title">
+                    Khóa học
+                </p>
+                <p class="footer_content">
+                    Lập trình<br>
+                    Thiết kế <br>
+                    Marketing<br>
+                    Kinh doanh<br>
+                </p>
+                
+            </div>
+            <div class="footer_line">
+                <p class=" footer_title">
+                    Về chúng tôi
+                </p>
+                <p class="footer_content">
+                    Giới thiệu<br>
+                    Giảng viên<br>
+                    Tin tức<br>
+                    Tuyển dụng<br>
+                </p>
+            </div>
+            <div class="footer_line">
+                <p class="footer_title">
+                    Hỗ trợ
+                </p>
+                <p class="footer_content">
+                    Trung tâm trợ giúp <br>
+                    Điều khoản<br>
+                    Chính sách<br>
+                    Liên hệ<br>
+                </p>
+            </div>
+        </div>
+        <div class="end">
+            &copy 2026 Rikkei Education. All rights reserved.
+        </div>
+    </section>
+    </body>
+</html>
